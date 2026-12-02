@@ -55,7 +55,8 @@ jobs:
       - name: Consume changesets and bump versions
         if: steps.check-changesets.outputs.has_changesets == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # @changesets/changelog-github reads GITHUB_TOKEN (not GH_TOKEN) to look up PR links.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Consuming changesets..."
           npx changeset version
