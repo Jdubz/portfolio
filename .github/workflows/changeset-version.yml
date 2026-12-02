@@ -4,9 +4,20 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
+# Runs on the built-in GITHUB_TOKEN. It used a personal access token (CHANGESET_TOKEN), which expired
+# and broke every run from 2026-10 on. main's ruleset only requires a PR (no approvals, no required
+# checks), so the bot can open the bump PR and merge it at once. This needs the repo setting "Allow
+# GitHub Actions to create and approve pull requests". A merge made with GITHUB_TOKEN triggers no
+# workflows, so the bump never re-runs this workflow or the deploy.
 permissions:
   contents: write
+  pull-requests: write
+
+concurrency:
+  group: version-bump
+  cancel-in-progress: false
 
 jobs:
   version-bump:
@@ -17,7 +28,6 @@ jobs:
       - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.CHANGESET_TOKEN || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Use Node.js 20
@@ -45,7 +55,7 @@ jobs:
       - name: Consume changesets and bump versions
         if: steps.check-changesets.outputs.has_changesets == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.CHANGESET_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Consuming changesets..."
           npx changeset version
@@ -57,7 +67,7 @@ jobs:
       - name: Create and merge version bump PR
         if: steps.check-changesets.outputs.has_changesets == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.CHANGESET_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -109,8 +119,8 @@ jobs:
 
           echo "Created PR: $PR_URL"
 
-          # Enable auto-merge and merge the PR
-          gh pr merge "$PR_URL" --auto --squash --delete-branch
+          # Merge now: auto-merge is disabled in this repo, and main requires no checks or approvals.
+          gh pr merge "$PR_URL" --squash --delete-branch
 
       - name: Summary
         run: |
