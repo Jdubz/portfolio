@@ -1,5 +1,62 @@
 # josh-wentworth-portfolio
 
+## 1.19.0
+
+### Minor Changes
+
+- [#137](https://github.com/Jdubz/portfolio/pull/137) [`76a86d6`](https://github.com/Jdubz/portfolio/commit/76a86d6e54cea94690b00f7834ac02461d572b9c) Thanks [@Jdubz](https://github.com/Jdubz)! - New `/led-help` page for the LED workshop: LEDs, 5V power (with a power calculator and level-shifting notes), controllers (remotes, apps, WLED, blinky-time), materials, and a project plan template attendees can copy or download. `ButtonLink` takes a `download` file name.
+
+- [#122](https://github.com/Jdubz/portfolio/pull/122) [`f6d58aa`](https://github.com/Jdubz/portfolio/commit/f6d58aaa565d1ec28affa7a21b41a7c4e07613f3) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings page: sections (albums, tracks, dailies, stems, one-shots) with metadata from a published manifest, a waveform player with seeking, and a publish-audio command that uploads audio and builds the manifest
+
+- [#119](https://github.com/Jdubz/portfolio/pull/119) [`08da81d`](https://github.com/Jdubz/portfolio/commit/08da81d4cd419e04948b1206e678152e90dcc136) Thanks [@Jdubz](https://github.com/Jdubz)! - Add a recordings page that lists audio from a public Cloud Storage bucket, grouped by folder; the Modular Synthesizer card links to it instead of SoundCloud
+
+- [#135](https://github.com/Jdubz/portfolio/pull/135) [`0dd3c15`](https://github.com/Jdubz/portfolio/commit/0dd3c15eb70be6fed06e007f8e0ace5ca198a4ee) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: a track or group can have its own link (`/recordings#<id>`), a draft badge, a link to its stems and to where it is released, and a group can offer a zip download. `publish-audio --prune` removes what is no longer in the library folder.
+
+- [#132](https://github.com/Jdubz/portfolio/pull/132) [`68eb72b`](https://github.com/Jdubz/portfolio/commit/68eb72bbbde6c55f1be8022990f2f764bcc17006) Thanks [@Jdubz](https://github.com/Jdubz)! - One shared page frame (menu, hero, footer) for the project, recordings, legal and 404 pages; fix the invisible email button text on the homepage and the unreadable Home link in light mode
+
+- [#105](https://github.com/Jdubz/portfolio/pull/105) [`840c853`](https://github.com/Jdubz/portfolio/commit/840c853e089f2f6cac7d4e3f16db48dbcecaa542) Thanks [@Jdubz](https://github.com/Jdubz)! - Simplify the project to a static site
+  - Remove the contact form, its Cloud Function and deploy pipeline; contact links are now `mailto:hello@joshwentworth.com`
+  - Return 404 for unknown URLs and revalidate pages instead of caching them for an hour
+  - Remove unused Firebase SDK, analytics, cookie banner, cache-version logic and dead components
+  - Restore the staging hosting target and deploy-on-push to `staging`
+  - Add an automated Claude code review on pull requests
+
+### Patch Changes
+
+- [#120](https://github.com/Jdubz/portfolio/pull/120) [`1c6c73c`](https://github.com/Jdubz/portfolio/commit/1c6c73c764c2237816c44122db41604aa310dc70) Thanks [@Jdubz](https://github.com/Jdubz)! - Rename the Modular Synthesizer card and the recordings page to Analog Synthesis
+
+- [#114](https://github.com/Jdubz/portfolio/pull/114) [`12c34fc`](https://github.com/Jdubz/portfolio/commit/12c34fc4d862796b67d387ef0bdc590d42220751) Thanks [@Jdubz](https://github.com/Jdubz)! - Remove dead and duplicated code: unused theme variants, static assets, dependencies and config; one web manifest instead of two; shared layout for the legal pages
+
+- [#115](https://github.com/Jdubz/portfolio/pull/115) [`3b2ba5d`](https://github.com/Jdubz/portfolio/commit/3b2ba5d3769e52e98f2a22f84947bc6ae835aa5e) Thanks [@Jdubz](https://github.com/Jdubz)! - Fix the unstyled hero tagline and Projects heading on the homepage, remove the duplicate hidden h1 after load, and drop the duplicate viewport meta tag
+
+- [#106](https://github.com/Jdubz/portfolio/pull/106) [`dc2eeb9`](https://github.com/Jdubz/portfolio/commit/dc2eeb9b667ec23bc19c1f0cc7bf53fc3d26942c) Thanks [@Jdubz](https://github.com/Jdubz)! - Fix React hydration errors on the privacy and terms pages by rendering their SEO tags through the Head API, and show a fixed "Last updated" date instead of the build date
+
+- [#109](https://github.com/Jdubz/portfolio/pull/109) [`61af2cd`](https://github.com/Jdubz/portfolio/commit/61af2cd5cdd121b77974fed581a7f8fbc570e203) Thanks [@Jdubz](https://github.com/Jdubz)! - Serve the hero logo as a 42 KB WebP instead of a 354 KB SVG that only wrapped a PNG
+
+- [#112](https://github.com/Jdubz/portfolio/pull/112) [`4e3490b`](https://github.com/Jdubz/portfolio/commit/4e3490bacaa94597295720ea78d3040ece4c7df5) Thanks [@Jdubz](https://github.com/Jdubz)! - Privacy page: disclose Cloudflare Web Analytics instead of saying the site has no tracking
+
+- [#129](https://github.com/Jdubz/portfolio/pull/129) [`66b211a`](https://github.com/Jdubz/portfolio/commit/66b211ae7547bccfb266093a79a2a7fd6f9b75ee) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: track rows use the page background so secondary text meets contrast in light mode; a cover named in meta.json is matched exactly on upload
+
+- [#127](https://github.com/Jdubz/portfolio/pull/127) [`8eecaf1`](https://github.com/Jdubz/portfolio/commit/8eecaf1d88995423afe32b375a723a8c576c90dc) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: waveform progress and focus outlines meet contrast requirements in light mode; file-name titles are re-derived after a file is deleted from the bucket
+
+- [#126](https://github.com/Jdubz/portfolio/pull/126) [`5cb4439`](https://github.com/Jdubz/portfolio/commit/5cb4439a7010e9c54d0d88003670fbc9e10d6b4f) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings publish script: publishing only new cover art for an album now updates it
+
+- [#130](https://github.com/Jdubz/portfolio/pull/130) [`9d85acb`](https://github.com/Jdubz/portfolio/commit/9d85acb5afd8f00ecb981134a93b525995498151) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings publish script: the upload allowlist also holds for file names that contain a newline
+
+- [#131](https://github.com/Jdubz/portfolio/pull/131) [`28228bb`](https://github.com/Jdubz/portfolio/commit/28228bb70f98166f244b1d5ee6eda7e7b3a3227b) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings publish script: backslash is treated as a folder separator only on Windows
+
+- [#134](https://github.com/Jdubz/portfolio/pull/134) [`1db5089`](https://github.com/Jdubz/portfolio/commit/1db5089224b47341af449a1db128586ac2733297) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: pressing play again after a track fails to load retries it
+
+- [#125](https://github.com/Jdubz/portfolio/pull/125) [`635e42a`](https://github.com/Jdubz/portfolio/commit/635e42a64fb78b632afa99e20094cfd12048de99) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: grid tiles get a pause/resume control while playing, and titles and track numbers taken from file names stay consistent across partial publishes
+
+- [#123](https://github.com/Jdubz/portfolio/pull/123) [`a0c97f9`](https://github.com/Jdubz/portfolio/commit/a0c97f941df7df4eb0a6d973dd33742a4a8174f2) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: a meta.json now updates tracks that are already published, and the play button icon meets contrast requirements
+
+- [#133](https://github.com/Jdubz/portfolio/pull/133) [`fb3b1d4`](https://github.com/Jdubz/portfolio/commit/fb3b1d457c9c4f1065c3b508750e7f96863f7e0f) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings publish script: ignore cover-art stream tags, parse bucket paths the same on every platform, and reject a cover named in the wrong case
+
+- [#128](https://github.com/Jdubz/portfolio/pull/128) [`9cae532`](https://github.com/Jdubz/portfolio/commit/9cae532baf0a393fa334bf4a9a883907651bd82e) Thanks [@Jdubz](https://github.com/Jdubz)! - Recordings: readable playback error text; the publish script no longer passes local paths through the Windows shell
+
+- [#117](https://github.com/Jdubz/portfolio/pull/117) [`a4b77fc`](https://github.com/Jdubz/portfolio/commit/a4b77fc1df412c9119a4897b93543c59d3daef74) Thanks [@Jdubz](https://github.com/Jdubz)! - Remove the Job Finder Worker and Imagineer cards from the full-stack project page; their repositories are private, so the links returned 404
+
 ## 1.18.0
 
 ### Minor Changes
