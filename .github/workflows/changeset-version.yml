@@ -22,12 +22,19 @@ concurrency:
 jobs:
   version-bump:
     name: Consume Changesets and Bump Versions
+    # main only: dispatched from another branch it would branch from there and squash straight into
+    # main, skipping the staging -> main release.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout main branch
         uses: actions/checkout@v4
         with:
+          # The tip of main, not the commit that triggered this run: a run queued behind another
+          # (concurrency) must see the bump that one merged, or it consumes the same changesets
+          # again and opens a PR that conflicts on package.json and CHANGELOG.
+          ref: main
           fetch-depth: 0
 
       - name: Use Node.js 20
@@ -121,7 +128,16 @@ jobs:
           echo "Created PR: $PR_URL"
 
           # Merge now: auto-merge is disabled in this repo, and main requires no checks or approvals.
-          gh pr merge "$PR_URL" --squash --delete-branch
+          # Merge now (auto-merge is off; main requires no checks or approvals). A merge refused
+          # right after create ("base branch modified") is retried once; still refused, the PR and
+          # its branch are closed so the next run doesn't stack another on top.
+          if ! gh pr merge "$PR_URL" --squash --delete-branch; then
+            sleep 10
+            if ! gh pr merge "$PR_URL" --squash --delete-branch; then
+              gh pr close "$PR_URL" --delete-branch --comment "Auto Version Bump: the merge was refused twice; closed so the next run starts clean."
+              exit 1
+            fi
+          fi
 
       - name: Summary
         run: |
